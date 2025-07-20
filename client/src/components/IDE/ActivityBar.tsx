@@ -15,7 +15,7 @@ const ACTIVITY_ITEMS = [
 
 export function ActivityBar({ activeView, onViewChange }: ActivityBarProps) {
   return (
-    <div className="w-12 bg-[var(--vscode-sidebar)] border-r border-[var(--vscode-border)] flex flex-col min-h-full">
+    <div className="w-12 bg-[var(--vscode-sidebar)] border-r border-[var(--vscode-border)] flex flex-col">
       <div className="flex flex-col">
         {ACTIVITY_ITEMS.map((item) => (
           <button
@@ -37,9 +37,9 @@ export function ActivityBar({ activeView, onViewChange }: ActivityBarProps) {
           </button>
         ))}
       </div>
-
+      
       <div className="flex-1"></div>
-
+      
       <div className="flex flex-col">
         <button
           className="h-12 w-12 flex items-center justify-center text-[var(--vscode-muted)] hover:bg-[var(--vscode-hover)] hover:text-[var(--vscode-text)] transition-colors duration-200"
