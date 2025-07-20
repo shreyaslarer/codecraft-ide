@@ -1,4 +1,4 @@
-import { useState, useCallback, useMemo } from 'react';
+import { useState, useCallback, useMemo, useEffect } from 'react';
 import { Allotment } from 'allotment';
 import { TopNav } from './TopNav';
 import { ActivityBar } from './ActivityBar';
@@ -6,12 +6,22 @@ import { FileExplorer } from './FileExplorer';
 import { CodeEditor } from './CodeEditor';
 import { AIChat } from './AIChat';
 import { Terminal } from './Terminal';
+import { CommandPalette } from './CommandPalette';
+import { FileSearch } from './FileSearch';
+import { SettingsModal } from './SettingsModal';
+import { FileUpload } from './FileUpload';
+import { ProjectManager } from './ProjectManager';
+import { ThemeProvider, useTheme } from './ThemeProvider';
 import { useFiles } from '@/hooks/use-files';
 import { AISettings, TabFile, FileItem } from '@/types/ide';
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import { Button } from '@/components/ui/button';
+import { Upload } from 'lucide-react';
 
 import 'allotment/dist/style.css';
 
-export function IDELayout() {
+function IDELayoutInner() {
+  const { toggleTheme } = useTheme();
   // State management
   const [activeView, setActiveView] = useState('explorer');
   const [isLeftSidebarOpen, setIsLeftSidebarOpen] = useState(true);
@@ -26,6 +36,47 @@ export function IDELayout() {
     apiKey: '',
     temperature: 0.7,
     maxTokens: 2000,
+  });
+
+  // New state for advanced features
+  const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isFileSearchOpen, setIsFileSearchOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isFileUploadOpen, setIsFileUploadOpen] = useState(false);
+  const [isProjectManagerOpen, setIsProjectManagerOpen] = useState(false);
+  
+  // API Keys stored locally
+  const [apiKeys, setApiKeys] = useState<Record<string, string>>(() => {
+    try {
+      const stored = localStorage.getItem('ide-api-keys');
+      return stored ? JSON.parse(stored) : {};
+    } catch {
+      return {};
+    }
+  });
+
+  // Editor settings
+  const [editorSettings, setEditorSettings] = useState(() => {
+    try {
+      const stored = localStorage.getItem('ide-editor-settings');
+      return stored ? JSON.parse(stored) : {
+        fontSize: 14,
+        tabSize: 2,
+        wordWrap: true,
+        minimap: true,
+        autoSave: true,
+        formatOnSave: true,
+      };
+    } catch {
+      return {
+        fontSize: 14,
+        tabSize: 2,
+        wordWrap: true,
+        minimap: true,
+        autoSave: true,
+        formatOnSave: true,
+      };
+    }
   });
 
   // File management
@@ -68,10 +119,88 @@ export function IDELayout() {
     setSelectedFileId(file.id);
   }, [openTabs, getFileContent, setSelectedFileId]);
 
+  // Keyboard shortcuts
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      // Ctrl+Shift+P - Command Palette
+      if (e.ctrlKey && e.shiftKey && e.key === 'P') {
+        e.preventDefault();
+        setIsCommandPaletteOpen(true);
+      }
+      
+      // Ctrl+P - File Search
+      if (e.ctrlKey && !e.shiftKey && e.key === 'p') {
+        e.preventDefault();
+        setIsFileSearchOpen(true);
+      }
+      
+      // Ctrl+, - Settings
+      if (e.ctrlKey && e.key === ',') {
+        e.preventDefault();
+        setIsSettingsOpen(true);
+      }
+      
+      // Ctrl+` - Toggle Terminal
+      if (e.ctrlKey && e.key === '`') {
+        e.preventDefault();
+        setIsTerminalOpen(prev => !prev);
+      }
+      
+      // Ctrl+B - Toggle Sidebar
+      if (e.ctrlKey && e.key === 'b') {
+        e.preventDefault();
+        setIsLeftSidebarOpen(prev => !prev);
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, []);
+
+  // Save API keys and settings to localStorage
+  useEffect(() => {
+    localStorage.setItem('ide-api-keys', JSON.stringify(apiKeys));
+  }, [apiKeys]);
+
+  useEffect(() => {
+    localStorage.setItem('ide-editor-settings', JSON.stringify(editorSettings));
+  }, [editorSettings]);
+
   const handleTabChange = useCallback((tabId: number) => {
     setActiveTabId(tabId);
     setSelectedFileId(tabId);
   }, [setSelectedFileId]);
+
+  // Handler functions for modals and features
+  const handleFileCreate = useCallback(() => {
+    // Implementation would go here - creating new file
+    console.log('Create new file');
+  }, []);
+
+  const handleFolderCreate = useCallback(() => {
+    // Implementation would go here - creating new folder
+    console.log('Create new folder');
+  }, []);
+
+  const handleFilesUploaded = useCallback((uploadedFiles: Array<{ name: string; content: string; path?: string }>) => {
+    // Implementation to add uploaded files to the project
+    console.log('Files uploaded:', uploadedFiles);
+    setIsFileUploadOpen(false);
+  }, []);
+
+  const handleApiKeysChange = useCallback((newKeys: Record<string, string>) => {
+    setApiKeys(newKeys);
+  }, []);
+
+  const handleEditorSettingsChange = useCallback((newSettings: any) => {
+    setEditorSettings(newSettings);
+  }, []);
+
+  const handleProjectImport = useCallback((projectData: any) => {
+    // Implementation to import project files would go here
+    console.log('Project imported:', projectData);
+    // This would integrate with the file management system
+  }, []);
 
   const handleTabClose = useCallback((tabId: number) => {
     setOpenTabs(prev => {
@@ -149,10 +278,10 @@ export function IDELayout() {
   }, [activeTabId, openTabs, saveFileContent]);
 
   // Add keyboard listeners
-  useState(() => {
+  useEffect(() => {
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  });
+  }, [handleKeyDown]);
 
   const mainContent = useMemo(() => (
     <Allotment vertical>
@@ -229,6 +358,8 @@ export function IDELayout() {
       <TopNav
         aiSettings={aiSettings}
         onSettingsChange={setAiSettings}
+        onSettingsOpen={() => setIsSettingsOpen(true)}
+        onUploadOpen={() => setIsFileUploadOpen(true)}
       />
 
       {/* Main Layout */}
@@ -244,6 +375,75 @@ export function IDELayout() {
           {mainContent}
         </div>
       </div>
+
+      {/* Command Palette */}
+      <CommandPalette
+        isOpen={isCommandPaletteOpen}
+        onClose={() => setIsCommandPaletteOpen(false)}
+        onFileCreate={handleFileCreate}
+        onFolderCreate={handleFolderCreate}
+        onTerminalToggle={() => setIsTerminalOpen(prev => !prev)}
+        onSidebarToggle={() => setIsLeftSidebarOpen(prev => !prev)}
+        onThemeToggle={toggleTheme}
+        onSearch={() => setIsFileSearchOpen(true)}
+        onProjectManager={() => setIsProjectManagerOpen(true)}
+      />
+
+      {/* File Search */}
+      <FileSearch
+        isOpen={isFileSearchOpen}
+        onClose={() => setIsFileSearchOpen(false)}
+        files={files}
+        onFileSelect={handleFileSelect}
+      />
+
+      {/* Settings Modal */}
+      <SettingsModal
+        isOpen={isSettingsOpen}
+        onClose={() => setIsSettingsOpen(false)}
+        apiKeys={apiKeys}
+        onApiKeysChange={handleApiKeysChange}
+        editorSettings={editorSettings}
+        onEditorSettingsChange={handleEditorSettingsChange}
+      />
+
+      {/* File Upload Modal */}
+      <Dialog open={isFileUploadOpen} onOpenChange={setIsFileUploadOpen}>
+        <DialogContent className="bg-[var(--vscode-panel)] border-[var(--vscode-border)] text-[var(--vscode-text)] max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-[var(--vscode-text)] flex items-center gap-2">
+              <Upload className="h-5 w-5" />
+              Upload Files
+            </DialogTitle>
+          </DialogHeader>
+          <FileUpload onFilesUploaded={handleFilesUploaded} />
+          <div className="flex justify-end pt-4">
+            <Button
+              variant="outline"
+              onClick={() => setIsFileUploadOpen(false)}
+              className="bg-[var(--vscode-hover)] border-[var(--vscode-border)] text-[var(--vscode-text)]"
+            >
+              Close
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Project Manager */}
+      <ProjectManager
+        isOpen={isProjectManagerOpen}
+        onClose={() => setIsProjectManagerOpen(false)}
+        files={files}
+        onProjectImport={handleProjectImport}
+      />
     </div>
+  );
+}
+
+export function IDELayout() {
+  return (
+    <ThemeProvider>
+      <IDELayoutInner />
+    </ThemeProvider>
   );
 }

@@ -8,6 +8,18 @@ This is a modern, VS Code-inspired web-based IDE application with integrated AI 
 
 Preferred communication style: Simple, everyday language.
 
+## Recent Changes (January 20, 2025)
+
+✓ Added comprehensive settings modal with API key management for 5 providers
+✓ Implemented keyboard shortcuts (Ctrl+Shift+P, Ctrl+P, Ctrl+,, Ctrl+`, Ctrl+B)
+✓ Created file search functionality with fuzzy matching
+✓ Added drag-and-drop file upload with progress tracking
+✓ Implemented multiple theme support (dark/light) with localStorage persistence
+✓ Added command palette for quick actions
+✓ Enhanced security with local-only API key storage
+✓ Added performance optimizations (lazy loading, debounced calls)
+✓ Integrated 25+ AI models from OpenAI, Google, Anthropic, Perplexity, Mistral
+
 ## System Architecture
 
 The application follows a full-stack architecture with a clear separation between client and server components:
