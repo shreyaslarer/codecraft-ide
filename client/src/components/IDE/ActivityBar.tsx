@@ -22,12 +22,15 @@ export function ActivityBar({ activeView, onViewChange }: ActivityBarProps) {
             key={item.id}
             onClick={() => onViewChange(item.id)}
             className={cn(
-              'activity-icon h-12 w-12 flex items-center justify-center text-[var(--vscode-muted)] relative',
-              activeView === item.id && 'active'
+              'h-12 w-12 flex items-center justify-center relative transition-colors duration-200',
+              'hover:bg-[var(--vscode-hover)]',
+              activeView === item.id 
+                ? 'text-[var(--vscode-text)] bg-[var(--vscode-active)]' 
+                : 'text-[var(--vscode-muted)]'
             )}
             title={item.tooltip}
           >
-            <i className={item.icon}></i>
+            <i className={cn(item.icon, 'text-sm')}></i>
             {activeView === item.id && (
               <div className="absolute left-0 top-0 w-0.5 h-full bg-[var(--vscode-blue)]"></div>
             )}
@@ -39,10 +42,10 @@ export function ActivityBar({ activeView, onViewChange }: ActivityBarProps) {
       
       <div className="flex flex-col">
         <button
-          className="activity-icon h-12 w-12 flex items-center justify-center text-[var(--vscode-muted)]"
+          className="h-12 w-12 flex items-center justify-center text-[var(--vscode-muted)] hover:bg-[var(--vscode-hover)] hover:text-[var(--vscode-text)] transition-colors duration-200"
           title="Settings"
         >
-          <i className="fas fa-cog"></i>
+          <i className="fas fa-cog text-sm"></i>
         </button>
       </div>
     </div>

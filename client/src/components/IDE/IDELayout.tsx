@@ -290,12 +290,70 @@ function IDELayoutInner() {
           {/* Left Panel */}
           {isLeftSidebarOpen && (
             <Allotment.Pane preferredSize={320} minSize={200} maxSize={600}>
-              <FileExplorer
-                projectId={1}
-                onFileSelect={handleFileSelect}
-                selectedFileId={selectedFileId}
-                isOpen={isLeftSidebarOpen}
-              />
+              {activeView === 'explorer' && (
+                <FileExplorer
+                  projectId={1}
+                  onFileSelect={handleFileSelect}
+                  selectedFileId={selectedFileId}
+                  isOpen={isLeftSidebarOpen}
+                />
+              )}
+              {activeView === 'search' && (
+                <div className="w-80 bg-[var(--vscode-sidebar)] border-r border-[var(--vscode-border)] flex flex-col">
+                  <div className="p-3 border-b border-[var(--vscode-border)]">
+                    <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--vscode-muted)]">
+                      Search
+                    </h3>
+                  </div>
+                  <div className="p-3">
+                    <div className="text-sm text-[var(--vscode-muted)]">
+                      Search functionality coming soon...
+                    </div>
+                  </div>
+                </div>
+              )}
+              {activeView === 'git' && (
+                <div className="w-80 bg-[var(--vscode-sidebar)] border-r border-[var(--vscode-border)] flex flex-col">
+                  <div className="p-3 border-b border-[var(--vscode-border)]">
+                    <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--vscode-muted)]">
+                      Source Control
+                    </h3>
+                  </div>
+                  <div className="p-3">
+                    <div className="text-sm text-[var(--vscode-muted)]">
+                      Git integration coming soon...
+                    </div>
+                  </div>
+                </div>
+              )}
+              {activeView === 'debug' && (
+                <div className="w-80 bg-[var(--vscode-sidebar)] border-r border-[var(--vscode-border)] flex flex-col">
+                  <div className="p-3 border-b border-[var(--vscode-border)]">
+                    <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--vscode-muted)]">
+                      Run and Debug
+                    </h3>
+                  </div>
+                  <div className="p-3">
+                    <div className="text-sm text-[var(--vscode-muted)]">
+                      Debug functionality coming soon...
+                    </div>
+                  </div>
+                </div>
+              )}
+              {activeView === 'extensions' && (
+                <div className="w-80 bg-[var(--vscode-sidebar)] border-r border-[var(--vscode-border)] flex flex-col">
+                  <div className="p-3 border-b border-[var(--vscode-border)]">
+                    <h3 className="text-xs font-medium uppercase tracking-wider text-[var(--vscode-muted)]">
+                      Extensions
+                    </h3>
+                  </div>
+                  <div className="p-3">
+                    <div className="text-sm text-[var(--vscode-muted)]">
+                      Extensions marketplace coming soon...
+                    </div>
+                  </div>
+                </div>
+              )}
             </Allotment.Pane>
           )}
 
@@ -358,8 +416,8 @@ function IDELayoutInner() {
       <TopNav
         aiSettings={aiSettings}
         onSettingsChange={setAiSettings}
-        onSettingsOpen={() => setIsSettingsOpen(true)}
-        onUploadOpen={() => setIsFileUploadOpen(true)}
+        onSettingsClick={() => setIsSettingsOpen(true)}
+        onUploadClick={() => setIsFileUploadOpen(true)}
       />
 
       {/* Main Layout */}

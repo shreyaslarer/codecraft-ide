@@ -18,25 +18,25 @@ const AI_MODELS: { value: AIModel; label: string; category: string }[] = [
   { value: 'gpt-3.5-turbo', label: 'GPT-3.5 Turbo', category: 'OpenAI' },
   { value: 'o1-preview', label: 'o1 Preview', category: 'OpenAI' },
   { value: 'o1-mini', label: 'o1 Mini', category: 'OpenAI' },
-  
+
   // Google Gemini Models
   { value: 'gemini-2.5-pro', label: 'Gemini 2.5 Pro', category: 'Google' },
   { value: 'gemini-2.5-flash', label: 'Gemini 2.5 Flash', category: 'Google' },
   { value: 'gemini-1.5-pro', label: 'Gemini 1.5 Pro', category: 'Google' },
   { value: 'gemini-1.5-flash', label: 'Gemini 1.5 Flash', category: 'Google' },
-  
+
   // Perplexity Models
   { value: 'llama-3.1-sonar-small-128k-online', label: 'Llama 3.1 Sonar Small', category: 'Perplexity' },
   { value: 'llama-3.1-sonar-large-128k-online', label: 'Llama 3.1 Sonar Large', category: 'Perplexity' },
   { value: 'llama-3.1-sonar-huge-128k-online', label: 'Llama 3.1 Sonar Huge', category: 'Perplexity' },
-  
+
   // Anthropic Claude Models
   { value: 'claude-3-5-sonnet', label: 'Claude 3.5 Sonnet', category: 'Anthropic' },
   { value: 'claude-3-5-haiku', label: 'Claude 3.5 Haiku', category: 'Anthropic' },
   { value: 'claude-3-opus', label: 'Claude 3 Opus', category: 'Anthropic' },
   { value: 'claude-3-sonnet', label: 'Claude 3 Sonnet', category: 'Anthropic' },
   { value: 'claude-3-haiku', label: 'Claude 3 Haiku', category: 'Anthropic' },
-  
+
   // Mistral Models
   { value: 'mistral-large', label: 'Mistral Large', category: 'Mistral' },
   { value: 'mistral-medium', label: 'Mistral Medium', category: 'Mistral' },
@@ -59,7 +59,7 @@ export function TopNav({ aiSettings, onSettingsChange, onSettingsOpen, onUploadO
         <div className="text-xs text-[var(--vscode-text)] font-medium">
           AI-Powered IDE
         </div>
-        
+
         <div className="flex items-center space-x-2">
           <i className="fas fa-robot text-[var(--vscode-blue)]"></i>
           <Select
@@ -88,7 +88,7 @@ export function TopNav({ aiSettings, onSettingsChange, onSettingsOpen, onUploadO
           </Select>
         </div>
       </div>
-      
+
       <div className="flex items-center space-x-2">
         <Button
           variant="ghost"
