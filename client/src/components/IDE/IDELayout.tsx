@@ -416,8 +416,8 @@ function IDELayoutInner() {
       <TopNav
         aiSettings={aiSettings}
         onSettingsChange={setAiSettings}
-        onSettingsClick={() => setIsSettingsOpen(true)}
-        onUploadClick={() => setIsFileUploadOpen(true)}
+        onSettingsOpen={() => setIsSettingsOpen(true)}
+        onUploadOpen={() => setIsFileUploadOpen(true)}
       />
 
       {/* Main Layout */}

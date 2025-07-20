@@ -6,8 +6,8 @@ import { AIModel, AISettings } from '@/types/ide';
 interface TopNavProps {
   aiSettings: AISettings;
   onSettingsChange: (settings: AISettings) => void;
-  onSettingsOpen?: () => void;
-  onUploadOpen?: () => void;
+  onSettingsOpen: () => void;
+  onUploadOpen: () => void;
 }
 
 const AI_MODELS: { value: AIModel; label: string; category: string }[] = [
@@ -52,7 +52,12 @@ const groupedModels = AI_MODELS.reduce((acc, model) => {
   return acc;
 }, {} as Record<string, typeof AI_MODELS>);
 
-export function TopNav({ aiSettings, onSettingsChange, onSettingsOpen, onUploadOpen }: TopNavProps) {
+export function TopNav({ 
+  aiSettings, 
+  onSettingsChange, 
+  onSettingsOpen, 
+  onUploadOpen 
+}: TopNavProps) {
   return (
     <div className="h-8 bg-[var(--vscode-sidebar)] border-b border-[var(--vscode-border)] flex items-center justify-between px-4 relative z-50">
       <div className="flex items-center space-x-4">
