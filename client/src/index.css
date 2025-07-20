@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(20, 14.3%, 4.1%);
+  --muted: hsl(60, 4.8%, 95.9%);
+  --muted-foreground: hsl(25, 5.3%, 44.7%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(20, 14.3%, 4.1%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(20, 14.3%, 4.1%);
+  --border: hsl(20, 5.9%, 90%);
+  --input: hsl(20, 5.9%, 90%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(211, 100%, 99%);
+  --secondary: hsl(60, 4.8%, 95.9%);
+  --secondary-foreground: hsl(24, 9.8%, 10%);
+  --accent: hsl(60, 4.8%, 95.9%);
+  --accent-foreground: hsl(24, 9.8%, 10%);
+  --destructive: hsl(0, 84.2%, 60.2%);
+  --destructive-foreground: hsl(60, 9.1%, 97.8%);
+  --ring: hsl(20, 14.3%, 4.1%);
+  --radius: 0.5rem;
+
+  /* VS Code Dark Theme Colors */
+  --vscode-bg: hsl(0, 0%, 11.8%);
+  --vscode-sidebar: hsl(0, 0%, 14.5%);
+  --vscode-border: hsl(0, 0%, 23.5%);
+  --vscode-blue: hsl(207, 90%, 54%);
+  --vscode-hover: hsl(0, 0%, 17.6%);
+  --vscode-text: hsl(0, 0%, 80%);
+  --vscode-muted: hsl(0, 0%, 58.8%);
+  --vscode-panel: hsl(0, 0%, 17.6%);
+  --vscode-active: hsl(0, 0%, 21.6%);
+  --vscode-selection: hsl(207, 90%, 54%, 0.3);
+}
+
+.dark {
+  --background: hsl(0, 0%, 11.8%);
+  --foreground: hsl(0, 0%, 80%);
+  --muted: hsl(0, 0%, 17.6%);
+  --muted-foreground: hsl(0, 0%, 58.8%);
+  --popover: hsl(0, 0%, 14.5%);
+  --popover-foreground: hsl(0, 0%, 80%);
+  --card: hsl(0, 0%, 14.5%);
+  --card-foreground: hsl(0, 0%, 80%);
+  --border: hsl(0, 0%, 23.5%);
+  --input: hsl(0, 0%, 23.5%);
+  --primary: hsl(207, 90%, 54%);
+  --primary-foreground: hsl(0, 0%, 98%);
+  --secondary: hsl(0, 0%, 17.6%);
+  --secondary-foreground: hsl(0, 0%, 80%);
+  --accent: hsl(0, 0%, 17.6%);
+  --accent-foreground: hsl(0, 0%, 80%);
+  --destructive: hsl(0, 62.8%, 30.6%);
+  --destructive-foreground: hsl(0, 0%, 98%);
+  --ring: hsl(0, 0%, 58.8%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased;
+    background: var(--vscode-bg);
+    color: var(--vscode-text);
+    overflow: hidden;
+  }
+
+  html {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  #root {
+    height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Monaco Editor Overrides */
+  .monaco-editor {
+    --vscode-editor-background: var(--vscode-bg) !important;
+    --vscode-editor-foreground: var(--vscode-text) !important;
+  }
+
+  /* Custom scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--vscode-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--vscode-border);
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--vscode-muted);
+  }
+
+  /* Activity bar styles */
+  .activity-icon {
+    @apply transition-all duration-200 ease-in-out;
+  }
+
+  .activity-icon:hover {
+    background-color: var(--vscode-hover);
+    color: var(--foreground);
+  }
+
+  .activity-icon.active {
+    background-color: var(--vscode-active);
+    color: var(--foreground);
+    border-left: 2px solid var(--vscode-blue);
+  }
+
+  /* Terminal cursor animation */
+  .terminal-cursor {
+    animation: blink 1s infinite;
+  }
+
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  /* Code syntax highlighting classes */
+  .token-keyword { color: hsl(286, 60%, 67%); }
+  .token-string { color: hsl(95, 38%, 62%); }
+  .token-number { color: hsl(29, 54%, 61%); }
+  .token-boolean { color: hsl(286, 60%, 67%); }
+  .token-function { color: hsl(55, 58%, 69%); }
+  .token-comment { color: hsl(101, 29%, 47%); }
+  .token-tag { color: hsl(355, 65%, 65%); }
+  .token-attribute { color: hsl(201, 98%, 80%); }
+  .token-punctuation { color: var(--vscode-text); }
+
+  /* File type icons */
+  .file-icon-js { color: hsl(53, 89%, 60%); }
+  .file-icon-ts { color: hsl(211, 60%, 60%); }
+  .file-icon-css { color: hsl(204, 70%, 60%); }
+  .file-icon-html { color: hsl(14, 100%, 57%); }
+  .file-icon-json { color: hsl(101, 29%, 47%); }
+  .file-icon-md { color: hsl(204, 58%, 60%); }
+  .file-icon-folder { color: hsl(53, 89%, 60%); }
+  .file-icon-default { color: var(--vscode-muted); }
+
+  /* Resizable panel handles */
+  .resizer {
+    background: var(--vscode-border);
+    transition: background-color 0.2s ease;
+  }
+
+  .resizer:hover {
+    background: var(--vscode-blue);
+  }
+
+  /* Chat message styles */
+  .chat-message-user {
+    background: var(--vscode-blue);
+    color: white;
+    border-radius: 12px 12px 4px 12px;
+  }
+
+  .chat-message-ai {
+    background: var(--vscode-hover);
+    color: var(--vscode-text);
+    border-radius: 12px 12px 12px 4px;
+  }
+
+  /* Tab styles */
+  .tab-active {
+    background: var(--vscode-bg);
+    border-bottom: 2px solid var(--vscode-blue);
+  }
+
+  .tab-inactive {
+    background: var(--vscode-panel);
+    color: var(--vscode-muted);
+  }
+
+  .tab-inactive:hover {
+    color: var(--vscode-text);
+    background: var(--vscode-hover);
+  }
+
+  /* Loading animations */
+  .spin {
+    animation: spin 1s linear infinite;
+  }
+
+  @keyframes spin {
+    from {
+      transform: rotate(0deg);
+    }
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  /* Toast overrides */
+  .toaster {
+    --background: var(--vscode-panel);
+    --foreground: var(--vscode-text);
+    --border: var(--vscode-border);
+  }
+}
